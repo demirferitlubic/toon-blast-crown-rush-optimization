@@ -1,48 +1,43 @@
-# Toon Blast — Crown Rush Optimization Case Study
+# Toon Blast: a second chance after losing a Crown Rush streak
 
-**Independent Product Management Case Study | October 2026**
+An independent product case study. Crown Rush gives Toon Blast players stronger starting boosters for every win in a row and takes them all away after one loss. **Comeback Assist** is my proposal for that moment: a player who loses at the maximum tier gets one Rocket and one Bomb on the next attempt.
 
-An independent product analysis exploring player engagement, monetization trade-offs, and experimentation opportunities within Toon Blast's Crown Rush mechanic.
+**Answer:** measure how many players it would reach before building it. If 10% of weekly players qualify, it is worth testing. At 5% it is not.
 
-## Project Overview
+[Read the 4-page case study](Toon_Blast_Crown_Rush_Case_Study.pdf) · [Open the notebook](Crown_Rush_Sizing_and_Power.ipynb)
 
-Crown Rush rewards consecutive level victories with increasingly powerful starting boosters. However, losing a level resets the accumulated advantages, potentially discouraging players from continuing.
+All inputs are my own assumptions. I had no access to Toon Blast data, and no experiment was run.
 
-This case study investigates whether a limited post-failure recovery feature, **Comeback Assist**, could improve retry behavior without negatively affecting monetization or gameplay balance.
+## Is it worth building?
 
-## What This Project Covers
+I set the bar at 0.05 percentage points (pp) of extra day-7 returns across all weekly players. With 5% of players eligible and a +5 pp higher retry rate, the feature brings 0.025 pp, half of what it needs.
 
-- **Gameplay Analysis:** Evaluation of Crown Rush mechanics, player motivation, and loss aversion.
-- **Product Design:** Proposal of Comeback Assist and comparison with alternative solutions.
-- **Opportunity Sizing:** Estimation of potential player reach and game-wide impact using hypothetical scenarios.
-- **Monetization Analysis:** Assessment of booster consumption, extra-move purchases, and possible revenue cannibalization.
-- **A/B Testing:** Triggered-randomization experiment design, KPI selection, and statistical power analysis.
-- **Product Prioritization:** Definition of rollout criteria and conditions under which the feature should be deprioritized.
+![Combinations of eligible share and retry uplift that meet the bar. The base case of 5% eligible and +5 pp falls short, and 10% eligible at +5 pp meets it](figures/decision_line.png)
 
-## Key Recommendation
+## The 5% is the weak spot
 
-The illustrative opportunity-sizing analysis suggests that Comeback Assist may have limited game-wide impact under the assumed eligibility and behavioral improvement rates.
+The Crown Rush rules are enough to estimate the share from how many levels people attempt and how often they win. A player who attempts one level a day and wins half of them has a 25% chance of a maximum-tier loss in a week.
 
-Therefore, the feature should not be prioritized without first validating the affected player population and expected business value.
+![Chance of a maximum-tier loss in a week by number of attempts, for win rates of 40, 50 and 60 percent](figures/weekly_reach.png)
 
-The goal of this project is to demonstrate a data-informed product decision-making process, rather than recommend a feature regardless of its economic value.
+If two in five weekly players play that much, the feature reaches 10% and passes the bar. The game team could check this with one query.
 
-**Key numbers (hypothetical assumptions, not Toon Blast data):**
+## The experiment
 
-- With 5% of weekly players eligible and a +5 pp retry improvement, Comeback Assist adds about 0.025 pp of Day-7 returns across weekly players, half of the illustrative 0.05 pp prioritization threshold.
-- It would meet the threshold only with about 10% of weekly players eligible at +5 pp, or with a +10 pp improvement at 5% eligibility.
-- The A/B test needs about 3,100 (+5 pp) to 8,500 (+3 pp) randomized players.
+- Players are assigned at their first maximum-tier loss, after they decline the extra moves.
+- The primary metric is retry within 24 hours. Revenue and extra-move purchases are guardrails.
+- It needs 3,068 players to detect +5 pp, or 8,468 to detect +3 pp (5% significance, 80% power, 40% baseline).
+- It cannot confirm the day-7 effect. That would take about 157,000 players per group.
 
-## Methodology
+The case study also covers the alternatives, the revenue break-even and what would make me stop.
 
-Independent gameplay observation, product hypothesis development, hypothetical scenario modeling, experiment design, and statistical power analysis.
+## Run it
 
-All sizing, revenue and sample-size numbers in the case study are reproduced in `Crown_Rush_Sizing_and_Power.ipynb`.
+```bash
+pip install -r requirements.txt
+jupyter notebook Crown_Rush_Sizing_and_Power.ipynb
+```
 
-## Repository Contents
+Every assumption is in the first code cell. Change one and rerun to see how the decision moves.
 
-- `Toon_Blast_Crown_Rush_Case_Study.pdf` — Full case study
-- `Crown_Rush_Sizing_and_Power.ipynb` — Python notebook that reproduces the opportunity sizing, revenue sensitivity, sample sizes and prioritization screen
-- `requirements.txt` — Python packages used by the notebook
-
-**Disclaimer:** This project is independent and is not affiliated with or endorsed by Peak. No internal company data was used, and no live experiment was conducted.
+Not affiliated with or endorsed by Peak.
